@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/Button';
 import { Screen } from '@/components/ui/Screen';
 import { Text } from '@/components/ui/Text';
 import { useT, type TranslateFn } from '@/i18n/useT';
+import { confirmDestructive } from '@/lib/confirm';
 import { longDate, todayISO } from '@/lib/date';
 import { formatDurationShort } from '@/lib/format';
 import api from '@/services/api';
@@ -57,30 +58,22 @@ export default function CoachAthleteScreen() {
   const past = scheduled.filter((w) => w.date! < today);
 
   const withdraw = (w: Workout) =>
-    Alert.alert(
+    confirmDestructive(
       t('coach.withdrawTitle'),
       t('coach.withdrawBody', {
         title: w.title,
         name: athlete?.name ?? t('workoutBuilder.thisAthlete'),
       }),
-      [
-        { text: t('common.cancel'), style: 'cancel' },
-        {
-          text: t('coach.withdraw'),
-          style: 'destructive',
-          onPress: async () => {
-            try {
-              await api.withdrawAssignedWorkout(athleteId!, w.id);
-              await load();
-            } catch (e) {
-              Alert.alert(
-                t('coach.couldNotWithdraw'),
-                e instanceof Error ? e.message : String(e),
-              );
-            }
-          },
-        },
-      ],
+      t('coach.withdraw'),
+      t('common.cancel'),
+      async () => {
+        try {
+          await api.withdrawAssignedWorkout(athleteId!, w.id);
+          await load();
+        } catch (e) {
+          Alert.alert(t('coach.couldNotWithdraw'), e instanceof Error ? e.message : String(e));
+        }
+      },
     );
 
   return (

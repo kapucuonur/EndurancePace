@@ -14,22 +14,12 @@ import { Button } from '@/components/ui/Button';
 import { Screen } from '@/components/ui/Screen';
 import { Text } from '@/components/ui/Text';
 import { useT, type TranslateFn } from '@/i18n/useT';
-import { formatDuration, formatPace } from '@/lib/format';
+import { confirmDestructive } from '@/lib/confirm';
+import { formatDuration, formatPace, timeAgo } from '@/lib/format';
 import { useKeyboardOffset } from '@/lib/keyboard';
 import { useAppStore, useAthlete, useGarmin } from '@/store/useAppStore';
 import { palette } from '@/theme/tokens';
 import type { GarminMetrics, ThresholdValues } from '@/types/domain';
-
-function timeAgo(iso: string | null, t: TranslateFn): string {
-  if (!iso) return t('time.never');
-  const secs = Math.round((Date.now() - new Date(iso).getTime()) / 1000);
-  if (secs < 60) return t('time.justNow');
-  const mins = Math.round(secs / 60);
-  if (mins < 60) return t('time.minutesAgo', { count: mins });
-  const hrs = Math.round(mins / 60);
-  if (hrs < 24) return t('time.hoursAgo', { count: hrs });
-  return t('time.daysAgo', { count: Math.round(hrs / 24) });
-}
 
 type ThreshKey = keyof GarminMetrics['thresholds'];
 
@@ -83,21 +73,19 @@ export default function GarminScreen() {
     await garminDisconnect();
   };
 
-  const onDisconnect = () => {
-    Alert.alert(t('garmin.disconnectTitle'), t('garmin.disconnectBody'), [
-      { text: t('common.cancel'), style: 'cancel' },
-      {
-        text: t('garmin.disconnect'),
-        style: 'destructive',
-        onPress: () => {
-          setEmail('');
-          setPassword('');
-          setCode('');
-          void garminDisconnect();
-        },
+  const onDisconnect = () =>
+    confirmDestructive(
+      t('garmin.disconnectTitle'),
+      t('garmin.disconnectBody'),
+      t('garmin.disconnect'),
+      t('common.cancel'),
+      () => {
+        setEmail('');
+        setPassword('');
+        setCode('');
+        void garminDisconnect();
       },
-    ]);
-  };
+    );
 
   return (
     <Screen edges={['left', 'right', 'bottom']}>

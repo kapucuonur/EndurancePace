@@ -1,5 +1,6 @@
 /** Display formatters for durations, paces, and distances. */
 
+import type { TranslateFn } from '@/i18n/useT';
 import type { Sport } from '@/types/domain';
 
 export function formatDuration(seconds: number): string {
@@ -54,4 +55,16 @@ export function formatSpeed(mps: number, sport: Sport): { value: string; unit: s
 
 export function capitalize(s: string): string {
   return s.length ? s[0].toUpperCase() + s.slice(1) : s;
+}
+
+/** "5m ago" style relative time for last-sync lines. */
+export function timeAgo(iso: string | null, t: TranslateFn): string {
+  if (!iso) return t('time.never');
+  const secs = Math.round((Date.now() - new Date(iso).getTime()) / 1000);
+  if (secs < 60) return t('time.justNow');
+  const mins = Math.round(secs / 60);
+  if (mins < 60) return t('time.minutesAgo', { count: mins });
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return t('time.hoursAgo', { count: hrs });
+  return t('time.daysAgo', { count: Math.round(hrs / 24) });
 }
