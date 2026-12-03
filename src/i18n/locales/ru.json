@@ -27,7 +27,8 @@
     "coaching": "Тренерство",
     "athlete": "Спортсмен",
     "messages": "Сообщения",
-    "newRace": "Новый старт"
+    "newRace": "Новый старт",
+    "huaweiHealth": "Huawei Health"
   },
   "sport": {
     "swim": "Плавание",
@@ -156,7 +157,9 @@
     "hintSecPerKm": "с/км",
     "hintSecPer100m": "с/100м",
     "hintBpm": "уд/мин",
-    "loadingProfile": "Загрузка профиля…"
+    "loadingProfile": "Загрузка профиля…",
+    "huaweiConnected": "Подключено",
+    "huaweiNotConnected": "Не подключено · импортируйте свои тренировки"
   },
   "trends": {
     "title": "Динамика формы",
@@ -241,7 +244,9 @@
     "skip": "Пропустить",
     "resetToPlanned": "Вернуть к плану",
     "deleteWorkout": "Удалить тренировку",
-    "notFound": "Тренировка не найдена."
+    "notFound": "Тренировка не найдена.",
+    "badgeHuawei": "Huawei Health",
+    "fromHuawei": " · из Huawei Health"
   },
   "workoutBuilder": {
     "titleLabel": "Название",
@@ -378,7 +383,13 @@
     "garminNotConnected": "Garmin не подключён.",
     "badCredentials": "Garmin не принял эту почту и пароль.",
     "signInFailed": "Не удалось войти",
-    "signUpFailed": "Не удалось зарегистрироваться"
+    "signUpFailed": "Не удалось зарегистрироваться",
+    "huaweiReconnect": "Доступ к Huawei Health истёк. Подключитесь заново, чтобы синхронизация продолжилась.",
+    "huaweiNotConfigured": "Синхронизация с Huawei Health пока недоступна.",
+    "huaweiNotConnected": "Huawei Health не подключён.",
+    "huaweiForbidden": "Huawei не разрешил доступ к вашим тренировкам. Проверьте настройки Health Kit в приложении Huawei Health.",
+    "huaweiUnavailable": "Huawei Health не отвечает. Попробуйте снова через несколько минут.",
+    "network": "Не удаётся связаться с сервером. Проверьте подключение и попробуйте снова."
   },
   "account": {
     "delete": "Удалить аккаунт",
@@ -471,5 +482,32 @@
     "fromLibrary": "Выбрать из библиотеки",
     "newPlan": "Создать план тренировок",
     "addRace": "Добавить старт"
+  },
+  "huawei": {
+    "title": "Huawei Health",
+    "subtitle": "Импорт завершённых тренировок из Huawei Health",
+    "notConfigured": "Синхронизация с Huawei Health пока недоступна. Загляните позже.",
+    "whatWeImport": "Что импортируется",
+    "intro": "Ваши завершённые тренировки: вид спорта, время начала, длительность, дистанция, пульс, темп или скорость, мощность, каденс, набор высоты и калории. Без GPS-маршрутов и без непрерывных данных о здоровье.",
+    "signInNote": "Вы входите на собственной странице Huawei. EndurancePace никогда не видит ваш пароль Huawei.",
+    "connect": "Подключить Huawei Health",
+    "connectedBanner": "Huawei Health подключён. Нажмите «Синхронизировать», если последних тренировок нет.",
+    "reconnectTitle": "Нужно переподключиться",
+    "reconnectBody": "Доступ к Huawei Health истёк. Подключитесь снова, чтобы продолжить импорт тренировок.",
+    "reconnect": "Переподключить Huawei Health",
+    "disconnect": "Отключить Huawei Health",
+    "disconnectTitle": "Отключить Huawei Health?",
+    "disconnectBody": "Синхронизация остановится, а доступ будет отозван в Huawei. Импортированные тренировки останутся.",
+    "privacyTitle": "Включите доступ для Health Kit",
+    "privacyBody": "Huawei пока не передаёт данные о тренировках. Включите доступ в приложении Huawei Health и синхронизируйте снова:",
+    "privacyAndroid": "Android: Я → Управление конфиденциальностью → включите HUAWEI Health Kit",
+    "privacyIos": "iPhone: Я → Сторонние сервисы → HUAWEI Health Kit → Привязать",
+    "reason": {
+      "denied": "Доступ в Huawei не был предоставлен. Попробуйте снова и разрешите доступ.",
+      "expired_state": "Срок действия ссылки для входа истёк. Попробуйте подключиться снова.",
+      "token_exchange_failed": "Huawei не завершил вход. Попробуйте снова.",
+      "not_configured": "Синхронизация с Huawei Health пока недоступна.",
+      "unknown": "Не удалось подключить Huawei Health. Попробуйте снова."
+    }
   }
 }

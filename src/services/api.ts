@@ -26,6 +26,8 @@ import type {
   GarminMetrics,
   GarminStatus,
   GarminSyncResult,
+  HuaweiStatus,
+  HuaweiSyncResult,
   ID,
   ISODate,
   Message,
@@ -92,6 +94,16 @@ export interface EnduranceApi {
   /** Preview training thresholds + insights from the linked Garmin account. */
   garminFetchMetrics(): Promise<GarminMetrics>;
 
+  // Huawei Health — OAuth link; the browser round-trip ends at /huawei/callback.
+  huaweiStatus(): Promise<HuaweiStatus>;
+  /** Get Huawei's authorize URL; `platform` picks where the callback sends the user back. */
+  huaweiConnect(platform: 'native' | 'web'): Promise<{ authorizeUrl: string }>;
+  /** Redeem the `claim` from the callback redirect; only then is the link active. */
+  huaweiClaim(claim: string): Promise<void>;
+  /** Import the last `days` (default 30 server-side) of workouts. */
+  huaweiSync(days?: number): Promise<HuaweiSyncResult>;
+  huaweiDisconnect(): Promise<void>;
+
   // Coach — only usable when the current athlete's `role` is `'coach'`.
   /** Every other athlete, as an assignable roster. */
   listCoachAthletes(): Promise<CoachAthlete[]>;
@@ -125,6 +137,9 @@ export interface EnduranceApi {
 /** Garmin sync only works against the live backend, not the mock layer. */
 const GARMIN_NEEDS_BACKEND =
   'Garmin sync needs the live backend. Set EXPO_PUBLIC_USE_MOCK_API=false to use it.';
+
+const HUAWEI_NEEDS_BACKEND =
+  'Huawei Health sync needs the live backend. Set EXPO_PUBLIC_USE_MOCK_API=false to use it.';
 
 /** Coaching is a live-backend feature (needs real multi-athlete data). */
 const COACH_NEEDS_BACKEND =
@@ -421,6 +436,36 @@ class MockApi implements EnduranceApi {
     throw new Error(GARMIN_NEEDS_BACKEND);
   }
 
+  // --- Huawei (unsupported in mock mode) ---
+
+  async huaweiStatus(): Promise<HuaweiStatus> {
+    await delay();
+    return {
+      configured: false,
+      connected: false,
+      status: null,
+      lastSyncAt: null,
+      lastError: null,
+      privacy: null,
+    };
+  }
+
+  async huaweiConnect(): Promise<{ authorizeUrl: string }> {
+    throw new Error(HUAWEI_NEEDS_BACKEND);
+  }
+
+  async huaweiClaim(): Promise<void> {
+    throw new Error(HUAWEI_NEEDS_BACKEND);
+  }
+
+  async huaweiSync(): Promise<HuaweiSyncResult> {
+    throw new Error(HUAWEI_NEEDS_BACKEND);
+  }
+
+  async huaweiDisconnect(): Promise<void> {
+    // no-op — nothing is ever connected in mock mode
+  }
+
   // --- Coach (unsupported in mock mode) ---
 
   async listCoachAthletes(): Promise<CoachAthlete[]> {
@@ -626,6 +671,30 @@ class RestApi implements EnduranceApi {
 
   garminFetchMetrics(): Promise<GarminMetrics> {
     return this.req('/me/garmin/thresholds');
+  }
+
+  // --- Huawei ---
+
+  huaweiStatus(): Promise<HuaweiStatus> {
+    return this.req('/me/huawei/status');
+  }
+
+  huaweiConnect(platform: 'native' | 'web'): Promise<{ authorizeUrl: string }> {
+    return this.req('/me/huawei/connect', { method: 'POST', ...RestApi.body({ platform }) });
+  }
+
+  huaweiClaim(claim: string): Promise<void> {
+    return this.req('/me/huawei/claim', { method: 'POST', ...RestApi.body({ claim }) });
+  }
+
+  huaweiSync(days?: number): Promise<HuaweiSyncResult> {
+    return this.req(`/me/huawei/sync${RestApi.qs({ days: days?.toString() })}`, {
+      method: 'POST',
+    });
+  }
+
+  huaweiDisconnect(): Promise<void> {
+    return this.req('/me/huawei/connect', { method: 'DELETE' });
   }
 
   // --- Coach ---

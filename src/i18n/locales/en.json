@@ -27,7 +27,8 @@
     "coaching": "Coaching",
     "athlete": "Athlete",
     "messages": "Messages",
-    "newRace": "New Race"
+    "newRace": "New Race",
+    "huaweiHealth": "Huawei Health"
   },
   "sport": {
     "swim": "Swim",
@@ -156,7 +157,9 @@
     "hintSecPerKm": "sec/km",
     "hintSecPer100m": "sec/100m",
     "hintBpm": "bpm",
-    "loadingProfile": "Loading profile…"
+    "loadingProfile": "Loading profile…",
+    "huaweiConnected": "Connected",
+    "huaweiNotConnected": "Not connected · import your workouts"
   },
   "trends": {
     "title": "Fitness Trends",
@@ -241,7 +244,9 @@
     "skip": "Skip",
     "resetToPlanned": "Reset to planned",
     "deleteWorkout": "Delete workout",
-    "notFound": "Workout not found."
+    "notFound": "Workout not found.",
+    "badgeHuawei": "Huawei Health",
+    "fromHuawei": " · from Huawei Health"
   },
   "workoutBuilder": {
     "titleLabel": "Title",
@@ -378,7 +383,13 @@
     "garminNotConnected": "Garmin is not connected.",
     "badCredentials": "Garmin did not accept that email and password.",
     "signInFailed": "Sign in failed",
-    "signUpFailed": "Sign up failed"
+    "signUpFailed": "Sign up failed",
+    "huaweiReconnect": "Your Huawei Health access expired. Reconnect to keep syncing.",
+    "huaweiNotConfigured": "Huawei Health sync isn't available yet.",
+    "huaweiNotConnected": "Huawei Health is not connected.",
+    "huaweiForbidden": "Huawei didn't allow access to your workouts. Check the Health Kit settings in the Huawei Health app.",
+    "huaweiUnavailable": "Huawei Health isn't responding. Try again in a few minutes.",
+    "network": "Can't reach the server. Check your connection and try again."
   },
   "account": {
     "delete": "Delete account",
@@ -471,5 +482,32 @@
     "fromLibrary": "Pick from library",
     "newPlan": "Create a training plan",
     "addRace": "Add a race"
+  },
+  "huawei": {
+    "title": "Huawei Health",
+    "subtitle": "Import completed workouts from Huawei Health",
+    "notConfigured": "Huawei Health sync isn't available yet. Check back soon.",
+    "whatWeImport": "What gets imported",
+    "intro": "Your completed workouts: sport, start time, duration, distance, heart rate, pace or speed, power, cadence, elevation and calories. No GPS routes and no continuous health data.",
+    "signInNote": "You sign in on Huawei's own page. EndurancePace never sees your Huawei password.",
+    "connect": "Connect Huawei Health",
+    "connectedBanner": "Huawei Health is connected. Tap Sync now if your latest workouts are missing.",
+    "reconnectTitle": "Reconnect needed",
+    "reconnectBody": "Your Huawei Health access expired. Connect again to keep importing workouts.",
+    "reconnect": "Reconnect Huawei Health",
+    "disconnect": "Disconnect Huawei Health",
+    "disconnectTitle": "Disconnect Huawei Health?",
+    "disconnectBody": "Syncing stops and access is revoked at Huawei. Imported workouts stay.",
+    "privacyTitle": "Turn on Health Kit sharing",
+    "privacyBody": "Huawei isn't sharing your workout data yet. Turn it on in the Huawei Health app, then sync again:",
+    "privacyAndroid": "Android: Me → Privacy management → turn on HUAWEI Health Kit",
+    "privacyIos": "iPhone: Me → Third party services → HUAWEI Health Kit → Link",
+    "reason": {
+      "denied": "Access was not granted in Huawei. Try again and allow access.",
+      "expired_state": "The sign-in link expired. Try connecting again.",
+      "token_exchange_failed": "Huawei didn't finish the sign-in. Try again.",
+      "not_configured": "Huawei Health sync isn't available yet.",
+      "unknown": "Couldn't connect Huawei Health. Try again."
+    }
   }
 }

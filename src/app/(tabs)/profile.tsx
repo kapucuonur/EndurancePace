@@ -23,7 +23,14 @@ import { useT } from '@/i18n/useT';
 import { formatPace } from '@/lib/format';
 import { useKeyboardOffset } from '@/lib/keyboard';
 import { USE_MOCK_API } from '@/services/config';
-import { useAppStore, useAthlete, useGarmin, useIsCoach, useLocale } from '@/store/useAppStore';
+import {
+  useAppStore,
+  useAthlete,
+  useGarmin,
+  useHuawei,
+  useIsCoach,
+  useLocale,
+} from '@/store/useAppStore';
 import { palette } from '@/theme/tokens';
 import type { ThresholdValues } from '@/types/domain';
 
@@ -63,10 +70,13 @@ export default function ProfileScreen() {
   const locale = useLocale();
   const setLocale = useAppStore((s) => s.setLocale);
   const loadGarminStatus = useAppStore((s) => s.loadGarminStatus);
+  const huawei = useHuawei();
+  const loadHuaweiStatus = useAppStore((s) => s.loadHuaweiStatus);
 
   useEffect(() => {
     void loadGarminStatus();
-  }, [loadGarminStatus]);
+    void loadHuaweiStatus();
+  }, [loadGarminStatus, loadHuaweiStatus]);
 
   const [draft, setDraft] = useState<Record<string, string>>(() =>
     thresholdsToDraft(athlete?.thresholds),
@@ -218,6 +228,22 @@ export default function ProfileScreen() {
                           : '',
                       })
                     : t('profile.garminNotConnected')}
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={palette.textFaint} />
+            </Card>
+            <Card
+              onPress={() => router.push('/huawei')}
+              className="flex-row items-center gap-md">
+              <Ionicons name="fitness-outline" size={22} color={palette.brand} />
+              <View className="flex-1">
+                <Text variant="label">{t('nav.huaweiHealth')}</Text>
+                <Text variant="caption" muted>
+                  {huawei.status?.connected
+                    ? t('profile.huaweiConnected')
+                    : huawei.status?.status
+                      ? t('huawei.reconnectTitle')
+                      : t('profile.huaweiNotConnected')}
                 </Text>
               </View>
               <Ionicons name="chevron-forward" size={18} color={palette.textFaint} />

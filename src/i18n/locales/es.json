@@ -27,7 +27,8 @@
     "coaching": "Entrenamiento",
     "athlete": "Atleta",
     "messages": "Mensajes",
-    "newRace": "Nueva carrera"
+    "newRace": "Nueva carrera",
+    "huaweiHealth": "Huawei Health"
   },
   "sport": {
     "swim": "Natación",
@@ -156,7 +157,9 @@
     "hintSecPerKm": "s/km",
     "hintSecPer100m": "s/100m",
     "hintBpm": "ppm",
-    "loadingProfile": "Cargando perfil…"
+    "loadingProfile": "Cargando perfil…",
+    "huaweiConnected": "Conectado",
+    "huaweiNotConnected": "No conectado · importa tus entrenamientos"
   },
   "trends": {
     "title": "Tendencias de forma",
@@ -241,7 +244,9 @@
     "skip": "Omitir",
     "resetToPlanned": "Restablecer a planificado",
     "deleteWorkout": "Eliminar entrenamiento",
-    "notFound": "Entrenamiento no encontrado."
+    "notFound": "Entrenamiento no encontrado.",
+    "badgeHuawei": "Huawei Health",
+    "fromHuawei": " · de Huawei Health"
   },
   "workoutBuilder": {
     "titleLabel": "Título",
@@ -378,7 +383,13 @@
     "garminNotConnected": "Garmin no está conectado.",
     "badCredentials": "Garmin no aceptó ese correo y contraseña.",
     "signInFailed": "Error al iniciar sesión",
-    "signUpFailed": "Error al registrarse"
+    "signUpFailed": "Error al registrarse",
+    "huaweiReconnect": "Tu acceso a Huawei Health ha caducado. Vuelve a conectar para seguir sincronizando.",
+    "huaweiNotConfigured": "La sincronización con Huawei Health aún no está disponible.",
+    "huaweiNotConnected": "Huawei Health no está conectado.",
+    "huaweiForbidden": "Huawei no ha permitido el acceso a tus entrenamientos. Revisa los ajustes de Health Kit en la app Huawei Health.",
+    "huaweiUnavailable": "Huawei Health no responde. Inténtalo de nuevo en unos minutos.",
+    "network": "No se puede conectar con el servidor. Revisa tu conexión e inténtalo de nuevo."
   },
   "account": {
     "delete": "Eliminar cuenta",
@@ -471,5 +482,32 @@
     "fromLibrary": "Elegir de la biblioteca",
     "newPlan": "Crear un plan de entrenamiento",
     "addRace": "Añadir una carrera"
+  },
+  "huawei": {
+    "title": "Huawei Health",
+    "subtitle": "Importa los entrenamientos completados de Huawei Health",
+    "notConfigured": "La sincronización con Huawei Health aún no está disponible. Vuelve pronto.",
+    "whatWeImport": "Qué se importa",
+    "intro": "Tus entrenamientos completados: deporte, hora de inicio, duración, distancia, frecuencia cardíaca, ritmo o velocidad, potencia, cadencia, desnivel y calorías. Sin rutas GPS ni datos de salud continuos.",
+    "signInNote": "Inicias sesión en la propia página de Huawei. EndurancePace nunca ve tu contraseña de Huawei.",
+    "connect": "Conectar Huawei Health",
+    "connectedBanner": "Huawei Health está conectado. Toca Sincronizar ahora si faltan tus últimos entrenamientos.",
+    "reconnectTitle": "Hay que volver a conectar",
+    "reconnectBody": "Tu acceso a Huawei Health ha caducado. Conecta de nuevo para seguir importando entrenamientos.",
+    "reconnect": "Volver a conectar Huawei Health",
+    "disconnect": "Desconectar Huawei Health",
+    "disconnectTitle": "¿Desconectar Huawei Health?",
+    "disconnectBody": "La sincronización se detiene y se revoca el acceso en Huawei. Los entrenamientos importados se quedan.",
+    "privacyTitle": "Activa el uso compartido de Health Kit",
+    "privacyBody": "Huawei aún no comparte tus datos de entrenamiento. Actívalo en la app Huawei Health y vuelve a sincronizar:",
+    "privacyAndroid": "Android: Yo → Gestión de privacidad → activa HUAWEI Health Kit",
+    "privacyIos": "iPhone: Yo → Servicios de terceros → HUAWEI Health Kit → Vincular",
+    "reason": {
+      "denied": "No se concedió el acceso en Huawei. Inténtalo de nuevo y permite el acceso.",
+      "expired_state": "El enlace de inicio de sesión ha caducado. Intenta conectar de nuevo.",
+      "token_exchange_failed": "Huawei no completó el inicio de sesión. Inténtalo de nuevo.",
+      "not_configured": "La sincronización con Huawei Health aún no está disponible.",
+      "unknown": "No se pudo conectar Huawei Health. Inténtalo de nuevo."
+    }
   }
 }

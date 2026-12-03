@@ -27,7 +27,8 @@
     "coaching": "Coaching",
     "athlete": "Athlet",
     "messages": "Nachrichten",
-    "newRace": "Neuer Wettkampf"
+    "newRace": "Neuer Wettkampf",
+    "huaweiHealth": "Huawei Health"
   },
   "sport": {
     "swim": "Schwimmen",
@@ -156,7 +157,9 @@
     "hintSecPerKm": "s/km",
     "hintSecPer100m": "s/100m",
     "hintBpm": "S/min",
-    "loadingProfile": "Profil wird geladen …"
+    "loadingProfile": "Profil wird geladen …",
+    "huaweiConnected": "Verbunden",
+    "huaweiNotConnected": "Nicht verbunden · importiere deine Einheiten"
   },
   "trends": {
     "title": "Formkurven",
@@ -241,7 +244,9 @@
     "skip": "Überspringen",
     "resetToPlanned": "Auf geplant zurücksetzen",
     "deleteWorkout": "Einheit löschen",
-    "notFound": "Einheit nicht gefunden."
+    "notFound": "Einheit nicht gefunden.",
+    "badgeHuawei": "Huawei Health",
+    "fromHuawei": " · von Huawei Health"
   },
   "workoutBuilder": {
     "titleLabel": "Titel",
@@ -378,7 +383,13 @@
     "garminNotConnected": "Garmin ist nicht verbunden.",
     "badCredentials": "Garmin hat diese E-Mail und dieses Passwort nicht akzeptiert.",
     "signInFailed": "Anmeldung fehlgeschlagen",
-    "signUpFailed": "Registrierung fehlgeschlagen"
+    "signUpFailed": "Registrierung fehlgeschlagen",
+    "huaweiReconnect": "Dein Huawei-Health-Zugriff ist abgelaufen. Verbinde dich neu, damit weiter synchronisiert wird.",
+    "huaweiNotConfigured": "Die Huawei-Health-Synchronisierung ist noch nicht verfügbar.",
+    "huaweiNotConnected": "Huawei Health ist nicht verbunden.",
+    "huaweiForbidden": "Huawei hat den Zugriff auf deine Einheiten nicht erlaubt. Prüfe die Health-Kit-Einstellungen in der Huawei-Health-App.",
+    "huaweiUnavailable": "Huawei Health antwortet nicht. Versuche es in ein paar Minuten erneut.",
+    "network": "Der Server ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut."
   },
   "account": {
     "delete": "Konto löschen",
@@ -471,5 +482,32 @@
     "fromLibrary": "Aus der Bibliothek wählen",
     "newPlan": "Trainingsplan erstellen",
     "addRace": "Wettkampf hinzufügen"
+  },
+  "huawei": {
+    "title": "Huawei Health",
+    "subtitle": "Abgeschlossene Einheiten aus Huawei Health importieren",
+    "notConfigured": "Die Huawei-Health-Synchronisierung ist noch nicht verfügbar. Schau bald wieder vorbei.",
+    "whatWeImport": "Was importiert wird",
+    "intro": "Deine abgeschlossenen Einheiten: Sportart, Startzeit, Dauer, Distanz, Herzfrequenz, Pace oder Geschwindigkeit, Leistung, Trittfrequenz, Höhenmeter und Kalorien. Keine GPS-Routen und keine fortlaufenden Gesundheitsdaten.",
+    "signInNote": "Du meldest dich auf Huaweis eigener Seite an. EndurancePace sieht dein Huawei-Passwort nie.",
+    "connect": "Huawei Health verbinden",
+    "connectedBanner": "Huawei Health ist verbunden. Tippe auf „Jetzt synchronisieren“, falls deine letzten Einheiten fehlen.",
+    "reconnectTitle": "Neu verbinden nötig",
+    "reconnectBody": "Dein Huawei-Health-Zugriff ist abgelaufen. Verbinde dich erneut, um weiter Einheiten zu importieren.",
+    "reconnect": "Huawei Health neu verbinden",
+    "disconnect": "Huawei Health trennen",
+    "disconnectTitle": "Huawei Health trennen?",
+    "disconnectBody": "Die Synchronisierung stoppt und der Zugriff wird bei Huawei widerrufen. Importierte Einheiten bleiben.",
+    "privacyTitle": "Health-Kit-Freigabe aktivieren",
+    "privacyBody": "Huawei gibt deine Trainingsdaten noch nicht frei. Aktiviere die Freigabe in der Huawei-Health-App und synchronisiere dann erneut:",
+    "privacyAndroid": "Android: Ich → Datenschutzverwaltung → HUAWEI Health Kit aktivieren",
+    "privacyIos": "iPhone: Ich → Dienste von Drittanbietern → HUAWEI Health Kit → Verknüpfen",
+    "reason": {
+      "denied": "Der Zugriff wurde bei Huawei nicht erlaubt. Versuche es erneut und erlaube den Zugriff.",
+      "expired_state": "Der Anmeldelink ist abgelaufen. Versuche erneut zu verbinden.",
+      "token_exchange_failed": "Huawei hat die Anmeldung nicht abgeschlossen. Versuche es erneut.",
+      "not_configured": "Die Huawei-Health-Synchronisierung ist noch nicht verfügbar.",
+      "unknown": "Huawei Health konnte nicht verbunden werden. Versuche es erneut."
+    }
   }
 }

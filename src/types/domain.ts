@@ -39,7 +39,7 @@ export type PeriodizationPhase = (typeof PERIODIZATION_PHASES)[number];
 export const WORKOUT_STATUSES = ['planned', 'completed', 'skipped', 'modified'] as const;
 export type WorkoutStatus = (typeof WORKOUT_STATUSES)[number];
 
-export const WORKOUT_SOURCES = ['manual', 'garmin', 'coach'] as const;
+export const WORKOUT_SOURCES = ['manual', 'garmin', 'huawei', 'coach'] as const;
 export type WorkoutSource = (typeof WORKOUT_SOURCES)[number];
 
 export const ATHLETE_ROLES = ['athlete', 'coach'] as const;
@@ -246,7 +246,7 @@ export interface Workout {
     actualTss?: number;
     rpe?: number;
     notes?: string;
-    // Measured metrics from a synced Garmin activity — all optional, all
+    // Measured metrics from a synced Garmin / Huawei activity — all optional, all
     // metric units. Absent for a hand-logged session.
     distanceMeters?: number;
     avgSpeedMps?: number;
@@ -261,7 +261,7 @@ export interface Workout {
   isTemplate: boolean;
   /** Optional grouping label for the library view. */
   templateCategory?: string;
-  /** `'garmin'` for synced activities, `'coach'` for assigned workouts, else `'manual'`. */
+  /** `'garmin'` / `'huawei'` for synced activities, `'coach'` for assigned workouts, else `'manual'`. */
   source: WorkoutSource;
   /** Athlete id of the coach who assigned this workout, when `source === 'coach'`. */
   assignedById?: ID | null;
@@ -363,6 +363,32 @@ export interface GarminSyncResult {
   /** Planned workouts matched to an activity and marked complete. */
   matched: number;
   /** Activities ignored (unmapped sport, etc.). */
+  skipped: number;
+}
+
+// ---------------------------------------------------------------------------
+// Huawei Health sync (OAuth via Huawei Health Kit cloud API)
+// ---------------------------------------------------------------------------
+
+/** `GET /me/huawei/status`. */
+export interface HuaweiStatus {
+  /** False when the server has no Huawei client credentials yet. */
+  configured: boolean;
+  connected: boolean;
+  status: 'active' | 'expired' | 'error' | null;
+  lastSyncAt: ISODateTime | null;
+  lastError: string | null;
+  /** Whether the user has allowed Health Kit data sharing in the Huawei Health app. */
+  privacy: 'granted' | 'not_granted' | 'not_huawei_user' | null;
+}
+
+/** Result of `POST /me/huawei/sync` — same counters as Garmin's. */
+export interface HuaweiSyncResult {
+  status: 'ok' | 'skipped';
+  reason: string | null;
+  imported: number;
+  updated: number;
+  matched: number;
   skipped: number;
 }
 

@@ -27,7 +27,8 @@
     "coaching": "Antrenörlük",
     "athlete": "Sporcu",
     "messages": "Mesajlar",
-    "newRace": "Yeni Yarış"
+    "newRace": "Yeni Yarış",
+    "huaweiHealth": "Huawei Health"
   },
   "sport": {
     "swim": "Yüzme",
@@ -156,7 +157,9 @@
     "hintSecPerKm": "sn/km",
     "hintSecPer100m": "sn/100m",
     "hintBpm": "bpm",
-    "loadingProfile": "Profil yükleniyor…"
+    "loadingProfile": "Profil yükleniyor…",
+    "huaweiConnected": "Bağlı",
+    "huaweiNotConnected": "Bağlı değil · antrenmanlarını içe aktar"
   },
   "trends": {
     "title": "Form Trendleri",
@@ -241,7 +244,9 @@
     "skip": "Atla",
     "resetToPlanned": "Planlanana sıfırla",
     "deleteWorkout": "Antrenmanı sil",
-    "notFound": "Antrenman bulunamadı."
+    "notFound": "Antrenman bulunamadı.",
+    "badgeHuawei": "Huawei Health",
+    "fromHuawei": " · Huawei Health'ten"
   },
   "workoutBuilder": {
     "titleLabel": "Başlık",
@@ -378,7 +383,13 @@
     "garminNotConnected": "Garmin bağlı değil.",
     "badCredentials": "Garmin bu e-posta ve şifreyi kabul etmedi.",
     "signInFailed": "Giriş başarısız",
-    "signUpFailed": "Kayıt başarısız"
+    "signUpFailed": "Kayıt başarısız",
+    "huaweiReconnect": "Huawei Health erişimin sona erdi. Senkronizasyonun devam etmesi için yeniden bağlan.",
+    "huaweiNotConfigured": "Huawei Health senkronizasyonu henüz kullanılamıyor.",
+    "huaweiNotConnected": "Huawei Health bağlı değil.",
+    "huaweiForbidden": "Huawei antrenmanlarına erişim izni vermedi. Huawei Health uygulamasında Health Kit ayarlarını kontrol et.",
+    "huaweiUnavailable": "Huawei Health yanıt vermiyor. Birkaç dakika sonra tekrar dene.",
+    "network": "Sunucuya ulaşılamıyor. Bağlantını kontrol edip tekrar dene."
   },
   "account": {
     "delete": "Hesabı sil",
@@ -471,5 +482,32 @@
     "fromLibrary": "Kütüphaneden seç",
     "newPlan": "Antrenman planı oluştur",
     "addRace": "Yarış ekle"
+  },
+  "huawei": {
+    "title": "Huawei Health",
+    "subtitle": "Tamamlanan antrenmanları Huawei Health'ten içe aktar",
+    "notConfigured": "Huawei Health senkronizasyonu henüz kullanılamıyor. Yakında burada olacak.",
+    "whatWeImport": "Neler içe aktarılır",
+    "intro": "Tamamladığın antrenmanlar: spor, başlangıç saati, süre, mesafe, nabız, tempo veya hız, güç, kadans, irtifa ve kalori. GPS rotaları ve sürekli sağlık verileri alınmaz.",
+    "signInNote": "Girişi Huawei'nin kendi sayfasında yaparsın. EndurancePace Huawei şifreni hiçbir zaman görmez.",
+    "connect": "Huawei Health'i bağla",
+    "connectedBanner": "Huawei Health bağlandı. Son antrenmanların görünmüyorsa Şimdi senkronize et'e dokun.",
+    "reconnectTitle": "Yeniden bağlanman gerekiyor",
+    "reconnectBody": "Huawei Health erişimin sona erdi. Antrenmanları aktarmaya devam etmek için tekrar bağlan.",
+    "reconnect": "Huawei Health'i yeniden bağla",
+    "disconnect": "Huawei Health bağlantısını kes",
+    "disconnectTitle": "Huawei Health bağlantısı kesilsin mi?",
+    "disconnectBody": "Senkronizasyon durur ve Huawei'deki erişim iptal edilir. İçe aktarılan antrenmanlar kalır.",
+    "privacyTitle": "Health Kit paylaşımını aç",
+    "privacyBody": "Huawei antrenman verilerini henüz paylaşmıyor. Huawei Health uygulamasında aç, sonra tekrar senkronize et:",
+    "privacyAndroid": "Android: Ben → Gizlilik yönetimi → HUAWEI Health Kit'i aç",
+    "privacyIos": "iPhone: Ben → Üçüncü taraf hizmetleri → HUAWEI Health Kit → Bağla",
+    "reason": {
+      "denied": "Huawei'de erişim izni verilmedi. Tekrar dene ve erişime izin ver.",
+      "expired_state": "Giriş bağlantısının süresi doldu. Tekrar bağlanmayı dene.",
+      "token_exchange_failed": "Huawei girişi tamamlamadı. Tekrar dene.",
+      "not_configured": "Huawei Health senkronizasyonu henüz kullanılamıyor.",
+      "unknown": "Huawei Health bağlanamadı. Tekrar dene."
+    }
   }
 }

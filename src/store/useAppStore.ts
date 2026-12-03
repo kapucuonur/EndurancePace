@@ -22,6 +22,8 @@ import type {
   GarminMetrics,
   GarminStatus,
   GarminSyncResult,
+  HuaweiStatus,
+  HuaweiSyncResult,
   ID,
   ISODate,
   Message,
@@ -57,6 +59,32 @@ function garminMessage(e: unknown): { text: string; mfa: 'require' | 'clear' | n
   return { text: errText(e), mfa: null };
 }
 
+/**
+ * Map a raw backend Huawei error onto user-facing text. `reconnect` is true
+ * when the stored Huawei authorization is dead and the user must link again.
+ */
+export function huaweiMessage(e: unknown): { text: string; reconnect: boolean } {
+  if (e instanceof ApiError) {
+    const m = e.message.toLowerCase();
+    if (m.includes('huawei_reconnect_required')) {
+      return { text: i18n.t('errors.huaweiReconnect'), reconnect: true };
+    }
+    if (m.includes('huawei_not_configured')) {
+      return { text: i18n.t('errors.huaweiNotConfigured'), reconnect: false };
+    }
+    if (m.includes('huawei_not_connected')) {
+      return { text: i18n.t('errors.huaweiNotConnected'), reconnect: false };
+    }
+    if (m.includes('huawei_forbidden')) {
+      return { text: i18n.t('errors.huaweiForbidden'), reconnect: false };
+    }
+    if (e.status >= 500) return { text: i18n.t('errors.huaweiUnavailable'), reconnect: false };
+  }
+  // fetch rejects with a TypeError when the network is down or the request is aborted.
+  if (e instanceof TypeError) return { text: i18n.t('errors.network'), reconnect: false };
+  return { text: errText(e), reconnect: false };
+}
+
 interface SessionState {
   /** JWT (or the mock placeholder). `null` = signed out. */
   token: string | null;
@@ -90,6 +118,27 @@ const INITIAL_GARMIN: GarminState = {
   needsMfa: false,
   lastSync: null,
   metrics: null,
+  error: null,
+};
+
+interface HuaweiState {
+  /** Last fetched connection status. `null` until first load. */
+  status: HuaweiStatus | null;
+  loading: boolean;
+  /** A connect / sync / disconnect call in flight. */
+  busy: boolean;
+  lastSync: HuaweiSyncResult | null;
+  /** Backend said the Huawei authorization is dead — show the reconnect prompt. */
+  reconnect: boolean;
+  error: string | null;
+}
+
+const INITIAL_HUAWEI: HuaweiState = {
+  status: null,
+  loading: false,
+  busy: false,
+  lastSync: null,
+  reconnect: false,
   error: null,
 };
 
@@ -135,6 +184,7 @@ interface AppState {
   events: RaceEvent[];
   workouts: Workout[];
   garmin: GarminState;
+  huawei: HuaweiState;
   coach: CoachState;
   messages: MessagesState;
 
@@ -182,6 +232,15 @@ interface AppState {
   garminSync: (days?: number) => Promise<void>;
   garminFetchMetrics: () => Promise<void>;
 
+  // huawei
+  loadHuaweiStatus: () => Promise<void>;
+  /** Returns Huawei's authorize URL to open, or `null` on error (see `huawei.error`). */
+  huaweiConnect: (platform: 'native' | 'web') => Promise<string | null>;
+  /** Activate the link from the callback's `claim`; `false` if it was rejected. */
+  huaweiClaim: (claim: string) => Promise<boolean>;
+  huaweiSync: (days?: number) => Promise<void>;
+  huaweiDisconnect: () => Promise<void>;
+
   // coach
   loadCoachAthletes: () => Promise<void>;
   assignWorkoutTo: (athleteId: ID, input: NewWorkout) => Promise<Workout>;
@@ -206,6 +265,7 @@ const EMPTY_DATA = {
   events: [] as RaceEvent[],
   workouts: [] as Workout[],
   garmin: INITIAL_GARMIN,
+  huawei: INITIAL_HUAWEI,
   coach: INITIAL_COACH,
   messages: INITIAL_MESSAGES,
   hydrated: false,
@@ -226,6 +286,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   events: [],
   workouts: [],
   garmin: INITIAL_GARMIN,
+  huawei: INITIAL_HUAWEI,
   coach: INITIAL_COACH,
   messages: INITIAL_MESSAGES,
 
@@ -525,6 +586,83 @@ export const useAppStore = create<AppState>((set, get) => ({
     }
   },
 
+  // --- huawei ---
+
+  loadHuaweiStatus: async () => {
+    set((s) => ({ huawei: { ...s.huawei, loading: true, error: null } }));
+    try {
+      const status = await api.huaweiStatus();
+      set((s) => ({
+        huawei: {
+          ...s.huawei,
+          status,
+          loading: false,
+          reconnect: status.status === 'expired' || status.status === 'error',
+        },
+      }));
+    } catch (e) {
+      set((s) => ({ huawei: { ...s.huawei, loading: false, error: huaweiMessage(e).text } }));
+    }
+  },
+
+  huaweiConnect: async (platform) => {
+    set((s) => ({ huawei: { ...s.huawei, busy: true, error: null } }));
+    try {
+      const { authorizeUrl } = await api.huaweiConnect(platform);
+      set((s) => ({ huawei: { ...s.huawei, busy: false } }));
+      return authorizeUrl;
+    } catch (e) {
+      set((s) => ({ huawei: { ...s.huawei, busy: false, error: huaweiMessage(e).text } }));
+      return null;
+    }
+  },
+
+  huaweiClaim: async (claim) => {
+    set((s) => ({ huawei: { ...s.huawei, busy: true, error: null } }));
+    try {
+      await api.huaweiClaim(claim);
+      return true;
+    } catch {
+      return false;
+    } finally {
+      set((s) => ({ huawei: { ...s.huawei, busy: false } }));
+      await get().loadHuaweiStatus();
+    }
+  },
+
+  huaweiSync: async (days) => {
+    set((s) => ({ huawei: { ...s.huawei, busy: true, error: null, lastSync: null } }));
+    try {
+      const result = await api.huaweiSync(days);
+      set((s) => ({ huawei: { ...s.huawei, busy: false, lastSync: result } }));
+      if (result.status === 'ok' && result.imported + result.updated + result.matched > 0) {
+        await get().hydrate(); // pull the snapshot so the calendar shows the new workouts
+      }
+      await get().loadHuaweiStatus();
+    } catch (e) {
+      const r = huaweiMessage(e);
+      set((s) => ({
+        huawei: {
+          ...s.huawei,
+          busy: false,
+          error: r.text,
+          reconnect: r.reconnect || s.huawei.reconnect,
+        },
+      }));
+    }
+  },
+
+  huaweiDisconnect: async () => {
+    set((s) => ({ huawei: { ...s.huawei, busy: true, error: null } }));
+    try {
+      await api.huaweiDisconnect();
+      set({ huawei: { ...INITIAL_HUAWEI } });
+      await get().loadHuaweiStatus();
+    } catch (e) {
+      set((s) => ({ huawei: { ...s.huawei, busy: false, error: huaweiMessage(e).text } }));
+    }
+  },
+
   // --- coach ---
 
   loadCoachAthletes: async () => {
@@ -612,6 +750,8 @@ export const useEvents = () => useAppStore((s) => s.events);
 // `garmin` is only replaced wholesale by the actions above, so a plain
 // reference select is snapshot-stable.
 export const useGarmin = () => useAppStore((s) => s.garmin);
+// Same for `huawei`.
+export const useHuawei = () => useAppStore((s) => s.huawei);
 
 export const useCoach = () => useAppStore((s) => s.coach);
 export const useIsCoach = () => useAppStore((s) => s.athlete?.role === 'coach');

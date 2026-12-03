@@ -85,6 +85,7 @@ export default function RootLayout() {
               />
               <Stack.Screen name="trends" options={{ title: t('nav.fitnessTrends') }} />
               <Stack.Screen name="garmin" options={{ title: t('nav.garminConnect') }} />
+              <Stack.Screen name="huawei" options={{ title: t('nav.huaweiHealth') }} />
               <Stack.Screen name="coach/index" options={{ title: t('nav.coaching') }} />
               <Stack.Screen name="coach/[athleteId]" options={{ title: t('nav.athlete') }} />
               <Stack.Screen

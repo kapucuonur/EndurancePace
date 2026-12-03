@@ -71,14 +71,22 @@ export default function WorkoutDetailScreen() {
             {workout.source !== 'manual' ? (
               <View className="mt-1 flex-row items-center gap-1 self-start rounded-full bg-brand-tint px-2 py-0.5 dark:bg-surface-alt-dark">
                 <Ionicons
-                  name={workout.source === 'garmin' ? 'watch-outline' : 'person-outline'}
+                  name={
+                    workout.source === 'garmin'
+                      ? 'watch-outline'
+                      : workout.source === 'huawei'
+                        ? 'fitness-outline'
+                        : 'person-outline'
+                  }
                   size={11}
                   color={palette.brand}
                 />
                 <Text variant="caption" className="text-brand">
                   {workout.source === 'garmin'
                     ? t('workoutDetail.badgeGarmin')
-                    : t('workoutDetail.badgeCoach')}
+                    : workout.source === 'huawei'
+                      ? t('workoutDetail.badgeHuawei')
+                      : t('workoutDetail.badgeCoach')}
                 </Text>
               </View>
             ) : null}
@@ -96,7 +104,7 @@ export default function WorkoutDetailScreen() {
         </View>
 
         {workout.completed ? <ActualCard workout={workout} t={t} /> : null}
-        {workout.source === 'garmin' && workout.completed ? (
+        {(workout.source === 'garmin' || workout.source === 'huawei') && workout.completed ? (
           <AiCoachNudge context="activity" />
         ) : null}
 
@@ -284,9 +292,13 @@ function ActualCard({ workout, t }: { workout: Workout; t: TranslateFn }) {
       <View className="flex-row items-center gap-xs">
         <Ionicons name="checkmark-circle" size={16} color={palette.success} />
         <Text variant="label">{t('workoutDetail.actual')}</Text>
-        {workout.source === 'garmin' ? (
+        {workout.source === 'garmin' || workout.source === 'huawei' ? (
           <Text variant="caption" muted>
-            {t('workoutDetail.fromGarmin')}
+            {t(
+              workout.source === 'garmin'
+                ? 'workoutDetail.fromGarmin'
+                : 'workoutDetail.fromHuawei',
+            )}
           </Text>
         ) : null}
       </View>

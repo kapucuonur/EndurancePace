@@ -27,7 +27,8 @@
     "coaching": "Coaching",
     "athlete": "Atleta",
     "messages": "Messaggi",
-    "newRace": "Nuova gara"
+    "newRace": "Nuova gara",
+    "huaweiHealth": "Huawei Health"
   },
   "sport": {
     "swim": "Nuoto",
@@ -156,7 +157,9 @@
     "hintSecPerKm": "sec/km",
     "hintSecPer100m": "sec/100m",
     "hintBpm": "bpm",
-    "loadingProfile": "Caricamento del profilo…"
+    "loadingProfile": "Caricamento del profilo…",
+    "huaweiConnected": "Connesso",
+    "huaweiNotConnected": "Non connesso · importa i tuoi allenamenti"
   },
   "trends": {
     "title": "Andamento della forma",
@@ -241,7 +244,9 @@
     "skip": "Salta",
     "resetToPlanned": "Reimposta come pianificato",
     "deleteWorkout": "Elimina allenamento",
-    "notFound": "Allenamento non trovato."
+    "notFound": "Allenamento non trovato.",
+    "badgeHuawei": "Huawei Health",
+    "fromHuawei": " · da Huawei Health"
   },
   "workoutBuilder": {
     "titleLabel": "Titolo",
@@ -378,7 +383,13 @@
     "garminNotConnected": "Garmin non è connesso.",
     "badCredentials": "Garmin non ha accettato questa email e password.",
     "signInFailed": "Accesso non riuscito",
-    "signUpFailed": "Registrazione non riuscita"
+    "signUpFailed": "Registrazione non riuscita",
+    "huaweiReconnect": "L'accesso a Huawei Health è scaduto. Riconnettiti per continuare la sincronizzazione.",
+    "huaweiNotConfigured": "La sincronizzazione con Huawei Health non è ancora disponibile.",
+    "huaweiNotConnected": "Huawei Health non è connesso.",
+    "huaweiForbidden": "Huawei non ha consentito l'accesso ai tuoi allenamenti. Controlla le impostazioni di Health Kit nell'app Huawei Health.",
+    "huaweiUnavailable": "Huawei Health non risponde. Riprova tra qualche minuto.",
+    "network": "Impossibile raggiungere il server. Controlla la connessione e riprova."
   },
   "account": {
     "delete": "Elimina account",
@@ -471,5 +482,32 @@
     "fromLibrary": "Scegli dalla libreria",
     "newPlan": "Crea un piano di allenamento",
     "addRace": "Aggiungi una gara"
+  },
+  "huawei": {
+    "title": "Huawei Health",
+    "subtitle": "Importa gli allenamenti completati da Huawei Health",
+    "notConfigured": "La sincronizzazione con Huawei Health non è ancora disponibile. Torna a controllare presto.",
+    "whatWeImport": "Cosa viene importato",
+    "intro": "I tuoi allenamenti completati: sport, ora di inizio, durata, distanza, frequenza cardiaca, passo o velocità, potenza, cadenza, dislivello e calorie. Niente percorsi GPS né dati sanitari continui.",
+    "signInNote": "Accedi dalla pagina di Huawei. EndurancePace non vede mai la tua password Huawei.",
+    "connect": "Connetti Huawei Health",
+    "connectedBanner": "Huawei Health è connesso. Tocca Sincronizza ora se mancano gli ultimi allenamenti.",
+    "reconnectTitle": "Serve una nuova connessione",
+    "reconnectBody": "L'accesso a Huawei Health è scaduto. Connettiti di nuovo per continuare a importare gli allenamenti.",
+    "reconnect": "Riconnetti Huawei Health",
+    "disconnect": "Disconnetti Huawei Health",
+    "disconnectTitle": "Disconnettere Huawei Health?",
+    "disconnectBody": "La sincronizzazione si ferma e l'accesso viene revocato su Huawei. Gli allenamenti importati restano.",
+    "privacyTitle": "Attiva la condivisione di Health Kit",
+    "privacyBody": "Huawei non sta ancora condividendo i tuoi dati di allenamento. Attivala nell'app Huawei Health, poi sincronizza di nuovo:",
+    "privacyAndroid": "Android: Io → Gestione privacy → attiva HUAWEI Health Kit",
+    "privacyIos": "iPhone: Io → Servizi di terze parti → HUAWEI Health Kit → Collega",
+    "reason": {
+      "denied": "L'accesso non è stato concesso su Huawei. Riprova e consenti l'accesso.",
+      "expired_state": "Il link di accesso è scaduto. Prova a connetterti di nuovo.",
+      "token_exchange_failed": "Huawei non ha completato l'accesso. Riprova.",
+      "not_configured": "La sincronizzazione con Huawei Health non è ancora disponibile.",
+      "unknown": "Impossibile connettere Huawei Health. Riprova."
+    }
   }
 }
