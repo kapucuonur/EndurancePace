@@ -38,6 +38,9 @@ export function Button({
     <Pressable
       onPress={onPress}
       disabled={disabled || loading}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: !!(disabled || loading), busy: !!loading }}
       className={`h-12 flex-row items-center justify-center rounded-md px-lg ${CONTAINER[variant]} ${
         disabled ? 'opacity-40' : ''
       } ${className ?? ''}`}>
