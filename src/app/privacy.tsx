@@ -88,12 +88,23 @@ export default function PrivacyPolicyScreen() {
               stored encrypted and used only to sync your own data. You can disconnect at any
               time.
             </Paragraph>
+            <Paragraph title="d. Huawei Health">
+              If you choose to connect Huawei Health, EndurancePace imports summaries of your
+              completed workouts (sport, start time, duration, distance, average and maximum
+              heart rate, speed or pace, cadence, power, elevation gain and calories) from
+              HUAWEI Health Kit through Huawei&apos;s cloud API, with the permission you grant
+              on Huawei&apos;s sign-in page. Your Huawei access tokens are stored encrypted. We
+              do not import GPS routes or continuous health data. Disconnecting from Profile →
+              Connections, or deleting your account, removes the stored tokens and revokes our
+              access at Huawei.
+            </Paragraph>
           </Section>
 
           <Section title="2. How We Use Your Data">
             <Bullet text="Deliver adaptive training plans, workout execution guidelines, and intelligent endurance pacing recommendations." />
             <Bullet text="Calculate training load (TSS) and heart rate, power and pace zones for your workouts." />
             <Bullet text="Import completed workouts from your connected Garmin account." />
+            <Bullet text="Import completed workout summaries from your connected Huawei Health account." />
             <Bullet text="Facilitate messages and workout feedback between athletes and coaches on the platform." />
             <Bullet text="Maintain platform security, authenticate accounts, and provide customer support." />
           </Section>
@@ -128,8 +139,9 @@ export default function PrivacyPolicyScreen() {
             <Text variant="body">
               All communications between your device and our servers are encrypted using
               industry-standard TLS / HTTPS encryption. Account passwords are stored only as
-              salted hashes, and third-party credentials and tokens (such as your Garmin
-              connection) are encrypted at rest. Access to our servers is restricted.
+              salted hashes, and third-party credentials and tokens (such as your Garmin and
+              Huawei Health connections) are encrypted at rest. Access to our servers is
+              restricted.
             </Text>
           </Section>
 
@@ -138,6 +150,7 @@ export default function PrivacyPolicyScreen() {
               You retain full ownership of your data. You have the right to:
             </Text>
             <Bullet text="Disconnect Garmin at any time from Profile → Connections, which immediately stops syncing and removes the stored connection." />
+            <Bullet text="Disconnect Huawei Health at any time from Profile → Connections, which stops syncing, removes the stored tokens and revokes our access at Huawei." />
             <Bullet text="Request a copy of your data (workout history, plans and profile) by contacting us; we respond within 30 days." />
             <Bullet text="Delete your account and data at any time from Profile → Delete account in the app (web or mobile). All your personal information, credentials, and synced workout records are permanently removed from our databases." />
           </Section>
